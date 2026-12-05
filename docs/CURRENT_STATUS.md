@@ -89,6 +89,10 @@ Adding text to These Parts (raw notes to revisit):
 - Receiving great hospitality when traveling as inspiration
 - Oz: never had to look beyond my own backyard
 
+Additional raw writing note:
+
+> i often think about the fact that i don't have wanderlust, i've lived in the same place practically my whole life, but i'm also not a homebody - i just think there are nooks and crannies everywhere, both physical and social, that we don't explore because we go through the rat race
+
 ## Geographic proximity todo
 
 - Add reliable coordinates to the location model.
