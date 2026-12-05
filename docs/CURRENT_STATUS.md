@@ -77,6 +77,18 @@ Worcester arcade is titled Free Play — Worcester.
     other useful categories that emerge from the collection. Keep categories
     editorial and permissive; do not force every place into a single box.
 
+
+## About page todo — writing notes (December 5, 2026)
+
+Adding text to These Parts (raw notes to revisit):
+
+- Don’t really have a wanderlust tbh, but I love magic
+- Old things in new ways
+- Ice factory
+- Complexity is fractal
+- Receiving great hospitality when traveling as inspiration
+- Oz: never had to look beyond my own backyard
+
 ## Geographic proximity todo
 
 - Add reliable coordinates to the location model.
