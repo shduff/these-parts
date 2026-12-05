@@ -65,3 +65,7 @@ expansion of **These Parts**. The published copy now lives in
   former colleague,” or use no attribution.
 - Identify the Providence tunnel and circular garden when there is enough
   information to do so confidently.
+
+## Places to return to
+
+- UKTS Temperance Society — Pembroke, Massachusetts. Name as supplied; official spelling and location to confirm before publication.
