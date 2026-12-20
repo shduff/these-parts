@@ -1,3 +1,5 @@
+import { placePhotos, type PlacePhoto } from "./photo-data";
+
 export type BeenThere = "Done that." | "Not yet.";
 
 export type Place = {
@@ -11,6 +13,7 @@ export type Place = {
   address: string;
   googleMapsUrl: string;
   image: string;
+  photo?: PlacePhoto;
 };
 
 const basePlaces: Place[] = [
@@ -26,7 +29,7 @@ const basePlaces: Place[] = [
     address: "55 Fruit Street, Boston, MA 02114",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Ether+Dome+Boston",
-    image: "./art/places/ether-dome.png",
+    image: placePhotos["ether-dome"]?.src ?? "",
   },
   {
     slug: "mapparium",
@@ -40,7 +43,7 @@ const basePlaces: Place[] = [
     address: "210 Massachusetts Avenue, Boston, MA 02115",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Mapparium+Boston",
-    image: "./art/places/mapparium.png",
+    image: placePhotos["mapparium"]?.src ?? "",
   },
   {
     slug: "boston-athenaeum",
@@ -54,7 +57,7 @@ const basePlaces: Place[] = [
     address: "10½ Beacon Street, Boston, MA 02108",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Boston+Athenaeum",
-    image: "./art/places/boston-athenaeum.png",
+    image: placePhotos["boston-athenaeum"]?.src ?? "",
   },
   {
     slug: "old-south-church",
@@ -68,7 +71,7 @@ const basePlaces: Place[] = [
     address: "645 Boylston Street, Boston, MA 02116",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Old+South+Church+Boston",
-    image: "./art/places/old-south-church.png",
+    image: placePhotos["old-south-church"]?.src ?? "",
   },
   {
     slug: "all-saints-way",
@@ -82,7 +85,7 @@ const basePlaces: Place[] = [
     address: "Between 4 and 8 Battery Street, Boston, MA 02109",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=All+Saints+Way+Boston",
-    image: "./art/places/all-saints-way.png",
+    image: placePhotos["all-saints-way"]?.src ?? "",
   },
   {
     slug: "waterworks-museum",
@@ -96,7 +99,7 @@ const basePlaces: Place[] = [
     address: "2450 Beacon Street, Boston, MA 02467",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Metropolitan+Waterworks+Museum",
-    image: "./art/places/waterworks-museum.png",
+    image: placePhotos["waterworks-museum"]?.src ?? "",
   },
   {
     slug: "mcgrath-highway-overpass",
@@ -110,7 +113,7 @@ const basePlaces: Place[] = [
     address: "McGrath Highway near Broadway, Somerville, MA",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=McGrath+Highway+Broadway+Somerville+MA",
-    image: "./art/places/mcgrath-highway-overpass.png",
+    image: placePhotos["mcgrath-highway-overpass"]?.src ?? "",
   },
   {
     slug: "sherman-court",
@@ -124,7 +127,7 @@ const basePlaces: Place[] = [
     address: "Sherman Court, Somerville, MA 02145",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Sherman+Court+Somerville+MA+02145",
-    image: "./art/places/sherman-court.png",
+    image: placePhotos["sherman-court"]?.src ?? "",
   },
   {
     slug: "forest-hills-cemetery",
@@ -137,7 +140,7 @@ const basePlaces: Place[] = [
     address: "95 Forest Hills Avenue, Boston, MA 02130",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Forest+Hills+Cemetery+Boston",
-    image: "./art/places/forest-hills-cemetery.png",
+    image: placePhotos["forest-hills-cemetery"]?.src ?? "",
   },
   {
     slug: "alewife-brook-path",
@@ -151,7 +154,7 @@ const basePlaces: Place[] = [
     address: "Alewife Brook Parkway, Cambridge and Somerville, MA",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Alewife+Brook+Path+Massachusetts",
-    image: "./art/places/alewife-brook-path.png",
+    image: placePhotos["alewife-brook-path"]?.src ?? "",
   },
   {
     slug: "ponyhenge",
@@ -165,7 +168,7 @@ const basePlaces: Place[] = [
     address: "47 Old Sudbury Road, Lincoln, MA 01773",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Ponyhenge+Lincoln+MA",
-    image: "./art/places/ponyhenge.png",
+    image: placePhotos["ponyhenge"]?.src ?? "",
   },
   {
     slug: "cambridge-antique-market",
@@ -179,7 +182,7 @@ const basePlaces: Place[] = [
     address: "201 Monsignor O’Brien Highway, Cambridge, MA 02141",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Cambridge+Antique+Market",
-    image: "./art/places/cambridge-antique-market.png",
+    image: placePhotos["cambridge-antique-market"]?.src ?? "",
   },
   {
     slug: "lehrhaus",
@@ -193,7 +196,7 @@ const basePlaces: Place[] = [
     address: "425 Washington Street, Somerville, MA 02143",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Lehrhaus+Somerville",
-    image: "./art/places/lehrhaus.png",
+    image: placePhotos["lehrhaus"]?.src ?? "",
   },
   {
     slug: "level99",
@@ -207,7 +210,7 @@ const basePlaces: Place[] = [
     address: "1235 Worcester Street, Suite 3330, Natick, MA 01760",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Level99+Natick",
-    image: "./art/places/level99.png",
+    image: placePhotos["level99"]?.src ?? "",
   },
   {
     slug: "red-fox-escapes",
@@ -220,7 +223,7 @@ const basePlaces: Place[] = [
     address: "614 Massachusetts Avenue, Cambridge, MA 02139",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Red+Fox+Escapes+Cambridge",
-    image: "./art/places/red-fox-escapes.png",
+    image: placePhotos["red-fox-escapes"]?.src ?? "",
   },
   {
     slug: "alewife-extension",
@@ -234,7 +237,7 @@ const basePlaces: Place[] = [
     address: "Alewife Station to Brighton Street, Belmont, MA",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Fitchburg+Cutoff+Path+Alewife+Belmont",
-    image: "./art/places/alewife-extension.png",
+    image: placePhotos["alewife-extension"]?.src ?? "",
   },
   {
     slug: "mount-misery",
@@ -248,7 +251,7 @@ const basePlaces: Place[] = [
     address: "South Great Road (Route 117), Lincoln, MA 01773",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Mount+Misery+Lincoln+MA",
-    image: "./art/places/mount-misery.png",
+    image: placePhotos["mount-misery"]?.src ?? "",
   },
   {
     slug: "decordova-sculpture-park",
@@ -262,7 +265,7 @@ const basePlaces: Place[] = [
     address: "51 Sandy Pond Road, Lincoln, MA 01773",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=deCordova+Sculpture+Park",
-    image: "./art/places/decordova-sculpture-park.png",
+    image: placePhotos["decordova-sculpture-park"]?.src ?? "",
   },
   {
     slug: "harvard-museum-natural-history",
@@ -276,7 +279,7 @@ const basePlaces: Place[] = [
     address: "26 Oxford Street, Cambridge, MA 02138",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Harvard+Museum+of+Natural+History",
-    image: "./art/places/harvard-museum-natural-history.png",
+    image: placePhotos["harvard-museum-natural-history"]?.src ?? "",
   },
   {
     slug: "miniature-city",
@@ -290,7 +293,7 @@ const basePlaces: Place[] = [
     address: "25 Parmenter Street, Boston, MA 02113",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=North+End+Branch+Boston+Public+Library",
-    image: "./art/places/miniature-city.png",
+    image: placePhotos["miniature-city"]?.src ?? "",
   },
   {
     slug: "grolier-poetry-book-shop",
@@ -304,7 +307,7 @@ const basePlaces: Place[] = [
     address: "6 Plympton Street, Cambridge, MA 02138",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Grolier+Poetry+Book+Shop",
-    image: "./art/places/grolier-poetry-book-shop.png",
+    image: placePhotos["grolier-poetry-book-shop"]?.src ?? "",
   },
   {
     slug: "sofra",
@@ -318,7 +321,7 @@ const basePlaces: Place[] = [
     address: "1 Belmont Street, Cambridge, MA 02138",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Sofra+Bakery+Cambridge",
-    image: "./art/places/sofra.png",
+    image: placePhotos["sofra"]?.src ?? "",
   },
   {
     slug: "mount-auburn-cemetery",
@@ -331,7 +334,7 @@ const basePlaces: Place[] = [
     address: "580 Mount Auburn Street, Cambridge, MA 02138",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Mount+Auburn+Cemetery",
-    image: "./art/places/mount-auburn-cemetery.png",
+    image: placePhotos["mount-auburn-cemetery"]?.src ?? "",
   },
   {
     slug: "buffalo-exchange-somerville",
@@ -345,7 +348,7 @@ const basePlaces: Place[] = [
     address: "238 Elm Street, Somerville, MA 02144",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Buffalo+Exchange+Somerville",
-    image: "./art/places/buffalo-exchange-somerville.png",
+    image: placePhotos["buffalo-exchange-somerville"]?.src ?? "",
   },
   {
     slug: "lucy-parsons-center",
@@ -359,7 +362,7 @@ const basePlaces: Place[] = [
     address: "358A Centre Street, Jamaica Plain, MA 02130",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Lucy+Parsons+Center+Jamaica+Plain",
-    image: "./art/places/lucy-parsons-center.png",
+    image: placePhotos["lucy-parsons-center"]?.src ?? "",
   },
   {
     slug: "free-play-providence",
@@ -373,7 +376,7 @@ const basePlaces: Place[] = [
     address: "182 Pine Street, Providence, RI 02903",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Free+Play+Bar+Arcade+Providence",
-    image: "./art/places/free-play.png",
+    image: placePhotos["free-play-providence"]?.src ?? "",
   },
   {
     slug: "free-play-worcester",
@@ -387,7 +390,7 @@ const basePlaces: Place[] = [
     address: "25 Union Street, Worcester, MA 01608",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Free+Play+Bar+Arcade+Worcester",
-    image: "./art/places/free-play-worcester.png",
+    image: placePhotos["free-play-worcester"]?.src ?? "",
   },
   {
     slug: "halibut-point",
@@ -400,7 +403,7 @@ const basePlaces: Place[] = [
     address: "4 Gott Avenue, Rockport, MA 01966",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Halibut+Point+State+Park+4+Gott+Avenue+Rockport+MA",
-    image: "./art/places/halibut-point.png",
+    image: placePhotos["halibut-point"]?.src ?? "",
   },
   {
     slug: "purgatory-chasm",
@@ -413,7 +416,7 @@ const basePlaces: Place[] = [
     address: "198 Purgatory Road, Sutton, MA 01590",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Purgatory+Chasm+State+Reservation+198+Purgatory+Road+Sutton+MA",
-    image: "./art/places/purgatory-chasm.png",
+    image: placePhotos["purgatory-chasm"]?.src ?? "",
   },
   {
     slug: "georges-island",
@@ -426,7 +429,7 @@ const basePlaces: Place[] = [
     address: "Georges Island, Boston, MA 02110",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Georges+Island+Boston+MA",
-    image: "./art/places/georges-island.png",
+    image: placePhotos["georges-island"]?.src ?? "",
   },
   {
     slug: "sarma",
@@ -439,7 +442,7 @@ const basePlaces: Place[] = [
     address: "249 Pearl Street, Somerville, MA 02145",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Sarma+249+Pearl+Street+Somerville+MA",
-    image: "./art/places/sarma.png",
+    image: placePhotos["sarma"]?.src ?? "",
   },
   {
     slug: "the-loov",
@@ -452,7 +455,7 @@ const basePlaces: Place[] = [
     address: "72 Joy Street, Somerville, MA 02143",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=The+Loov+72+Joy+Street+Somerville+MA",
-    image: "./art/places/the-loov.png",
+    image: placePhotos["the-loov"]?.src ?? "",
   },
   {
     slug: "deer-island",
@@ -465,7 +468,7 @@ const basePlaces: Place[] = [
     address: "190 Tafts Avenue, Winthrop, MA 02152",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Deer+Island+190+Tafts+Avenue+Winthrop+MA",
-    image: "./art/places/deer-island.png",
+    image: placePhotos["deer-island"]?.src ?? "",
   },
   {
     slug: "santarpios",
@@ -478,7 +481,7 @@ const basePlaces: Place[] = [
     address: "111 Chelsea Street, East Boston, MA 02128",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Santarpios+Pizza+111+Chelsea+Street+East+Boston+MA",
-    image: "./art/places/santarpios.png",
+    image: placePhotos["santarpios"]?.src ?? "",
   },
   {
     slug: "circus-cooperative-cafe",
@@ -491,7 +494,7 @@ const basePlaces: Place[] = [
     address: "31 Putnam Avenue, Cambridge, MA 02139",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Circus+Cooperative+Cafe+31+Putnam+Avenue+Cambridge+MA",
-    image: "./art/places/circus-cooperative-cafe.png",
+    image: placePhotos["circus-cooperative-cafe"]?.src ?? "",
   },
   {
     slug: "constitution-beach",
@@ -504,7 +507,7 @@ const basePlaces: Place[] = [
     address: "0 Barnes Avenue, East Boston, MA 02128",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Constitution+Beach+0+Barnes+Avenue+East+Boston+MA",
-    image: "./art/places/constitution-beach.png",
+    image: placePhotos["constitution-beach"]?.src ?? "",
   },
   {
     slug: "piers-park",
@@ -517,7 +520,7 @@ const basePlaces: Place[] = [
     address: "95 Marginal Street, East Boston, MA 02128",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Piers+Park+95+Marginal+Street+East+Boston+MA",
-    image: "./art/places/piers-park.png",
+    image: placePhotos["piers-park"]?.src ?? "",
   },
   {
     slug: "comm-ave-promenade",
@@ -530,7 +533,7 @@ const basePlaces: Place[] = [
     address: "Commonwealth Avenue between Arlington Street and Charlesgate East, Boston, MA",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Commonwealth+Avenue+Mall+Boston+MA",
-    image: "./art/places/comm-ave-promenade.png",
+    image: placePhotos["comm-ave-promenade"]?.src ?? "",
   },
   {
     slug: "ica-steps",
@@ -543,7 +546,7 @@ const basePlaces: Place[] = [
     address: "25 Harbor Shore Drive, Boston, MA 02210",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=ICA+Boston+25+Harbor+Shore+Drive+Boston+MA",
-    image: "./art/places/ica-steps.png",
+    image: placePhotos["ica-steps"]?.src ?? "",
   },
   {
     slug: "sci-fi-clubhouse",
@@ -556,7 +559,7 @@ const basePlaces: Place[] = [
     address: "504 Medford Street, Somerville, MA 02145",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=NESFA+Clubhouse+504+Medford+Street+Somerville+MA",
-    image: "./art/places/sci-fi-clubhouse.png",
+    image: placePhotos["sci-fi-clubhouse"]?.src ?? "",
   },
   {
     slug: "brattle-theatre",
@@ -569,7 +572,7 @@ const basePlaces: Place[] = [
     address: "40 Brattle Street, Cambridge, MA 02138",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Brattle+Theatre+40+Brattle+Street+Cambridge+MA",
-    image: "./art/places/brattle-theatre.png",
+    image: placePhotos["brattle-theatre"]?.src ?? "",
   },
   {
     slug: "harvard-film-archive",
@@ -582,7 +585,7 @@ const basePlaces: Place[] = [
     address: "24 Quincy Street, Cambridge, MA 02138",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Harvard+Film+Archive+24+Quincy+Street+Cambridge+MA",
-    image: "./art/places/harvard-film-archive.png",
+    image: placePhotos["harvard-film-archive"]?.src ?? "",
   },
   {
     slug: "castle-island",
@@ -595,7 +598,7 @@ const basePlaces: Place[] = [
     address: "2010 William J. Day Boulevard, Boston, MA 02127",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Castle+Island+2010+William+J+Day+Boulevard+Boston+MA",
-    image: "./art/places/castle-island.png",
+    image: placePhotos["castle-island"]?.src ?? "",
   },
   {
     slug: "woodmans-of-essex",
@@ -608,7 +611,7 @@ const basePlaces: Place[] = [
     address: "119 Main Street, Essex, MA 01929",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Woodmans+of+Essex+119+Main+Street+Essex+MA",
-    image: "./art/places/woodmans-of-essex.png",
+    image: placePhotos["woodmans-of-essex"]?.src ?? "",
   },
   {
     slug: "arnold-arboretum",
@@ -621,7 +624,7 @@ const basePlaces: Place[] = [
     address: "125 Arborway, Boston, MA 02130",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Arnold+Arboretum+125+Arborway+Boston+MA",
-    image: "./art/places/arnold-arboretum.png",
+    image: placePhotos["arnold-arboretum"]?.src ?? "",
   },
   {
     slug: "sandy-beach",
@@ -634,7 +637,7 @@ const basePlaces: Place[] = [
     address: "481 Mystic Valley Parkway, Winchester, MA 01890",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Shannon+Beach+481+Mystic+Valley+Parkway+Winchester+MA",
-    image: "./art/places/sandy-beach.png",
+    image: placePhotos["sandy-beach"]?.src ?? "",
   },
   {
     slug: "spy-pond",
@@ -647,7 +650,7 @@ const basePlaces: Place[] = [
     address: "Pond Lane, Arlington, MA 02474",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Spy+Pond+Park+Pond+Lane+Arlington+MA",
-    image: "./art/places/spy-pond.png",
+    image: placePhotos["spy-pond"]?.src ?? "",
   },
   {
     slug: "middlesex-fells",
@@ -660,7 +663,7 @@ const basePlaces: Place[] = [
     address: "4 Woodland Road, Stoneham, MA 02180",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Middlesex+Fells+Reservation",
-    image: "./art/places/middlesex-fells.png",
+    image: placePhotos["middlesex-fells"]?.src ?? "",
   },
   {
     slug: "bit-bar",
@@ -673,7 +676,7 @@ const basePlaces: Place[] = [
     address: "278 Derby Street, Salem, MA 01970",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Bit+Bar+278+Derby+Street+Salem+MA",
-    image: "./art/places/bit-bar.png",
+    image: placePhotos["bit-bar"]?.src ?? "",
   },
   {
     slug: "high-tea-at-jolie",
@@ -686,7 +689,7 @@ const basePlaces: Place[] = [
     address: "316 Derby Street, Salem, MA 01970",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Jolie+Tea+Company+316+Derby+Street+Salem+MA",
-    image: "./art/places/high-tea-at-jolie.png",
+    image: placePhotos["high-tea-at-jolie"]?.src ?? "",
   },
   {
     slug: "iggys-bread",
@@ -699,7 +702,7 @@ const basePlaces: Place[] = [
     address: "130 Fawcett Street, Cambridge, MA 02138",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Iggys+Bread+130+Fawcett+Street+Cambridge+MA",
-    image: "./art/places/iggys-bread.png",
+    image: placePhotos["iggys-bread"]?.src ?? "",
   },
   {
     slug: "blue-hills",
@@ -712,7 +715,7 @@ const basePlaces: Place[] = [
     address: "725 Hillside Street, Milton, MA 02186",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Blue+Hills+Reservation+725+Hillside+Street+Milton+MA",
-    image: "./art/places/blue-hills.png",
+    image: placePhotos["blue-hills"]?.src ?? "",
   },
   {
     slug: "manray",
@@ -725,7 +728,7 @@ const basePlaces: Place[] = [
     address: "40 Prospect Street, Cambridge, MA 02139",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=ManRay+40+Prospect+Street+Cambridge+MA",
-    image: "./art/places/manray.png",
+    image: placePhotos["manray"]?.src ?? "",
   },
   {
     slug: "yafa-bakery",
@@ -738,7 +741,7 @@ const basePlaces: Place[] = [
     address: "594 Somerville Avenue, Somerville, MA 02143",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Yafa+Bakery+Cafe+594+Somerville+Avenue+Somerville+MA",
-    image: "./art/places/yafa-bakery.png",
+    image: placePhotos["yafa-bakery"]?.src ?? "",
   },
   {
     slug: "north-point-park",
@@ -751,7 +754,7 @@ const basePlaces: Place[] = [
     address: "1 Education Circle, Cambridge, MA 02141",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=North+Point+Park+1+Education+Circle+Cambridge+MA",
-    image: "./art/places/north-point-park.png",
+    image: placePhotos["north-point-park"]?.src ?? "",
   },
   {
     slug: "kowloon",
@@ -764,7 +767,7 @@ const basePlaces: Place[] = [
     address: "948 Broadway, Saugus, MA 01906",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Kowloon+Restaurant+948+Broadway+Saugus+MA",
-    image: "./art/places/kowloon.png",
+    image: placePhotos["kowloon"]?.src ?? "",
   },
   {
     slug: "mit-chapel",
@@ -777,7 +780,7 @@ const basePlaces: Place[] = [
     address: "48 Massachusetts Avenue, Cambridge, MA 02139",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=MIT+Chapel+48+Massachusetts+Avenue+Cambridge+MA",
-    image: "./art/places/mit-chapel.png",
+    image: placePhotos["mit-chapel"]?.src ?? "",
   },
   {
     slug: "twin-bridge-and-king-kone",
@@ -790,7 +793,7 @@ const basePlaces: Place[] = [
     address: "Twin Bridge Park and King Kone, Merrimack, NH",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Twin+Bridge+Park+and+King+Kone+Merrimack+NH",
-    image: "./art/places/twin-bridge-park-king-kone.png",
+    image: placePhotos["twin-bridge-and-king-kone"]?.src ?? "",
   },
   {
     slug: "mendon-drive-in",
@@ -803,7 +806,7 @@ const basePlaces: Place[] = [
     address: "35 Milford Street, Mendon, MA 01756",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Mendon+Twin+Drive-In+35+Milford+Street+Mendon+MA",
-    image: "./art/places/mendon-twin-drive-in.png",
+    image: placePhotos["mendon-drive-in"]?.src ?? "",
   },
   {
     slug: "hampton-beach-boardwalk",
@@ -816,7 +819,7 @@ const basePlaces: Place[] = [
     address: "160 Ocean Boulevard, Hampton, NH 03842",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Hampton+Beach+Boardwalk+160+Ocean+Boulevard+Hampton+NH",
-    image: "./art/places/hampton-beach-boardwalk.png",
+    image: placePhotos["hampton-beach-boardwalk"]?.src ?? "",
   },
   {
     slug: "bike-and-boat-to-provincetown",
@@ -829,7 +832,7 @@ const basePlaces: Place[] = [
     address: "MacMillan Pier, Provincetown, MA 02657",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=MacMillan+Pier+Provincetown+MA",
-    image: "./art/places/bike-and-boat-to-provincetown.png",
+    image: placePhotos["bike-and-boat-to-provincetown"]?.src ?? "",
   },
   {
     slug: "knight-moves-cafe",
@@ -842,7 +845,7 @@ const basePlaces: Place[] = [
     address: "1402 Beacon Street, Brookline, MA 02446",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Knight+Moves+Cafe+1402+Beacon+Street+Brookline+MA",
-    image: "./art/places/knight-moves.png",
+    image: placePhotos["knight-moves-cafe"]?.src ?? "",
   },
   {
     slug: "kickstand-cafe",
@@ -855,7 +858,7 @@ const basePlaces: Place[] = [
     address: "594 Massachusetts Avenue, Arlington, MA 02476",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Kickstand+Cafe+594+Massachusetts+Avenue+Arlington+MA",
-    image: "./art/places/kickstand-cafe.png",
+    image: placePhotos["kickstand-cafe"]?.src ?? "",
   },
   {
     slug: "chez-vous",
@@ -868,7 +871,7 @@ const basePlaces: Place[] = [
     address: "11 Rhoades Street, Dorchester Center, MA 02124",
     googleMapsUrl:
       "https://www.google.com/maps/search/?api=1&query=Chez-Vous+Roller+Skating+Rink+11+Rhoades+Street+Dorchester+MA",
-    image: "./art/places/chez-vous.png",
+    image: placePhotos["chez-vous"]?.src ?? "",
   },
 ];
 
@@ -914,6 +917,7 @@ const expansionGoodToKnow: Record<string, string> = {
 
 export const places: Place[] = basePlaces.map((place) => ({
   ...place,
+  photo: placePhotos[place.slug],
   ...(expansionGoodToKnow[place.slug]
     ? { goodToKnow: expansionGoodToKnow[place.slug] }
     : {}),

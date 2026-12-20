@@ -720,3 +720,28 @@ h3 {
   opacity: 0.08;
   pointer-events: none;
 }
+
+/* Plain text tiles keep places without verified photos in the index. */
+.place-card__image--text {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  color: var(--ink);
+  text-align: center;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+.photo-credit {
+  margin: 0.8rem 0 0;
+  color: var(--green);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.photo-credit a { text-underline-offset: 3px; }
+.hero__credit {
+  padding: 0 1rem;
+  max-width: 82rem;
+  margin: 0 auto;
+}

@@ -1,7 +1,19 @@
 import { useEffect, useMemo, useState } from "react";
 import { places, type BeenThere, type Place } from "./place-data";
+import { placePhotos, type PlacePhoto } from "./photo-data";
 
 const ALL = "All";
+
+function PhotoCredit({ photo }: { photo: PlacePhoto }) {
+  return (
+    <p className="photo-credit">
+      <a href={photo.source} target="_blank" rel="noreferrer">{photo.title}</a>
+      {" · "}{photo.author}{" · "}
+      <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a>
+      {photo.note && <>. {photo.note}</>}
+    </p>
+  );
+}
 
 function getSlugFromHash() {
   const match = window.location.hash.match(/^#\/place\/([^/]+)$/);
@@ -28,13 +40,14 @@ function PlaceCard({ place, index }: { place: Place; index: number }) {
   return (
     <article className="place-card">
       <a className="place-card__link" href={`#/place/${place.slug}`}>
-        <div className="place-card__image">
-          <img
+        <div className={`place-card__image${place.image ? "" : " place-card__image--text"}`}>
+          {place.image ? <img
             src={place.image}
-            alt={`Cut-paper portrait of ${place.name}`}
+            alt={place.photo?.alt ?? place.name}
+            style={{ objectPosition: place.photo?.position }}
             loading={index < 2 ? "eager" : "lazy"}
             decoding="async"
-          />
+          /> : <span aria-hidden="true">{place.name}</span>}
         </div>
         <div className="place-card__content">
           <div className="place-card__meta">
@@ -101,7 +114,7 @@ function HomePage() {
         <section className="hero">
           <img
             className="hero__art"
-            src="./art/these-parts-hero.png"
+            src={placePhotos["piers-park"].src}
             alt=""
             aria-hidden="true"
             fetchPriority="high"
@@ -121,6 +134,7 @@ function HomePage() {
             Look around <span aria-hidden="true">↓</span>
           </a>
         </section>
+        <div className="hero__credit"><PhotoCredit photo={placePhotos["piers-park"]} /></div>
 
         <section className="index" id="places" aria-labelledby="places-heading">
           <div className="index-heading">
@@ -200,6 +214,7 @@ function HomePage() {
       </main>
       <footer className="site-footer">
         <p>These Parts</p>
+        <a href="./photos/credits.html">Photo credits</a>
         <p>Take the long way home.</p>
       </footer>
     </>
@@ -231,9 +246,13 @@ function PlacePage({ place }: { place: Place }) {
           </button>
         </div>
 
-        <figure className="detail__art">
-          <img src={place.image} alt={`Cut-paper portrait of ${place.name}`} />
-        </figure>
+        {place.image && <>
+          <figure className="detail__art">
+            <img src={place.image} alt={place.photo?.alt ?? place.name}
+              style={{ objectPosition: place.photo?.position }} />
+          </figure>
+          {place.photo && <PhotoCredit photo={place.photo} />}
+        </>}
 
         <header className="detail__heading">
           <p className="detail__number">
@@ -292,6 +311,7 @@ function PlacePage({ place }: { place: Place }) {
       </main>
       <footer className="site-footer">
         <p>These Parts</p>
+        <a href="./photos/credits.html">Photo credits</a>
         <p>When you want to go somewhere without going away.</p>
       </footer>
     </>

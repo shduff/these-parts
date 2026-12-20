@@ -4,9 +4,11 @@
 
 This styling pass supersedes the historical color and image presentation guidance below.
 Use warm paper (#f3efe5), charcoal ink (#343b36), muted colored image grounds,
-clean sans-serif type, thin rules, and minimal framing. Existing image files
-are rendered with reversible grayscale/contrast CSS and multiply blending;
-this pass does not replace the generated artwork with photographs.
+clean sans-serif type, thin rules, and minimal framing. Use photographs of the actual places with verified open licenses or public-domain status.
+Render them with reversible grayscale/contrast CSS and multiply blending.
+Choose simple compositions that read at thumbnail size, and store source, author,
+license, and crop position in `src/photo-data.ts`. Use a plain text tile when a
+suitable licensed photograph is not yet available; track gaps in `docs/PHOTO_SOURCES.md`.
 
 Edit the palette and `--image-filter` at the top of `src/styles.css`. The
 standalone planner has matching tokens in `public/plan/index.html`. Preserve

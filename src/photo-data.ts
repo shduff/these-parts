@@ -1,0 +1,481 @@
+// Openly licensed photographs. Update this manifest to change images or thumbnail crops.
+// Keep attribution with each image. All derivatives retain their source image license.
+export type PlacePhoto = {
+  src: string; alt: string; title: string; author: string; source: string;
+  license: string; licenseUrl: string; position: string; note: string;
+};
+export const placePhotos: Record<string, PlacePhoto> = {
+  "ether-dome": {
+    "src": "./photos/ether-dome.jpg",
+    "alt": "Photograph of Ether Dome",
+    "title": "Inside the Ether Dome at Massachusetts General Hospital.jpg",
+    "author": "Kenneth C. Zirkel",
+    "source": "https://commons.wikimedia.org/wiki/File:Inside_the_Ether_Dome_at_Massachusetts_General_Hospital.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "mapparium": {
+    "src": "./photos/mapparium.jpg",
+    "alt": "Historical postcard of the Mapparium interior.",
+    "title": "Mapparium postcard.jpg",
+    "author": "Christian Science Publishing Society",
+    "source": "https://commons.wikimedia.org/wiki/File:Mapparium_postcard.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "position": "50% 50%",
+    "note": "Historical postcard of the Mapparium interior."
+  },
+  "boston-athenaeum": {
+    "src": "./photos/boston-athenaeum.jpg",
+    "alt": "Photograph of Boston Athenaeum",
+    "title": "Boston Athenaeum (54958906703).jpg",
+    "author": "ajay_suresh",
+    "source": "https://commons.wikimedia.org/wiki/File:Boston_Athenaeum_(54958906703).jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "old-south-church": {
+    "src": "./photos/old-south-church.jpg",
+    "alt": "Photograph of Old South Church",
+    "title": "Boston - Old South Church (48719081897).jpg",
+    "author": "Ajay Suresh from New York, NY, USA",
+    "source": "https://commons.wikimedia.org/wiki/File:Boston_-_Old_South_Church_(48719081897).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "position": "50% 35%",
+    "note": ""
+  },
+  "all-saints-way": {
+    "src": "./photos/all-saints-way.jpg",
+    "alt": "Photograph of All Saints Way",
+    "title": "Boston 220407123232 (52204329433).jpg",
+    "author": "Jesse James",
+    "source": "https://commons.wikimedia.org/wiki/File:Boston_220407123232_(52204329433).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "position": "50% 40%",
+    "note": ""
+  },
+  "waterworks-museum": {
+    "src": "./photos/waterworks-museum.jpg",
+    "alt": "Photograph of Metropolitan Waterworks Museum",
+    "title": "Waterworks Museum (85442).jpg",
+    "author": "Rhododendrites",
+    "source": "https://commons.wikimedia.org/wiki/File:Waterworks_Museum_(85442).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "forest-hills-cemetery": {
+    "src": "./photos/forest-hills-cemetery.jpg",
+    "alt": "Photograph of Forest Hills Cemetery",
+    "title": "Forest Hills Gate.JPG",
+    "author": "Jp16103",
+    "source": "https://commons.wikimedia.org/wiki/File:Forest_Hills_Gate.JPG",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "alewife-brook-path": {
+    "src": "./photos/alewife-brook-path.jpg",
+    "alt": "Photograph of Alewife Brook Path",
+    "title": "Boardwalk on Alewife Brook Greenway, November 2020.jpg",
+    "author": "Pi.1415926535",
+    "source": "https://commons.wikimedia.org/wiki/File:Boardwalk_on_Alewife_Brook_Greenway,_November_2020.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "alewife-extension": {
+    "src": "./photos/alewife-extension.jpg",
+    "alt": "Photograph of Alewife Extension",
+    "title": "Fitchburg Cutoff Path, Belmont MA.jpg",
+    "author": "John Phelan",
+    "source": "https://commons.wikimedia.org/wiki/File:Fitchburg_Cutoff_Path,_Belmont_MA.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "mount-misery": {
+    "src": "./photos/mount-misery.jpg",
+    "alt": "Photograph of Mount Misery",
+    "title": "Mount Misery.JPG",
+    "author": "Neurotechie",
+    "source": "https://commons.wikimedia.org/wiki/File:Mount_Misery.JPG",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "decordova-sculpture-park": {
+    "src": "./photos/decordova-sculpture-park.jpg",
+    "alt": "Photograph of deCordova Sculpture Park",
+    "title": "DeCordova 01.jpg",
+    "author": "Jeff Egnaczyk from Brookline, MA",
+    "source": "https://commons.wikimedia.org/wiki/File:DeCordova_01.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "harvard-museum-natural-history": {
+    "src": "./photos/harvard-museum-natural-history.jpg",
+    "alt": "Photograph of Harvard Museum of Natural History",
+    "title": "Harvard Museum of Natural History 2.JPG",
+    "author": "Bostonian13",
+    "source": "https://commons.wikimedia.org/wiki/File:Harvard_Museum_of_Natural_History_2.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "grolier-poetry-book-shop": {
+    "src": "./photos/grolier-poetry-book-shop.jpg",
+    "alt": "Photograph of Grolier Poetry Book Shop",
+    "title": "Grolier Poetry Bookshop - Cambridge, MA - DSC08586.jpg",
+    "author": "Daderot",
+    "source": "https://commons.wikimedia.org/wiki/File:Grolier_Poetry_Bookshop_-_Cambridge,_MA_-_DSC08586.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "position": "50% 30%",
+    "note": ""
+  },
+  "sofra": {
+    "src": "./photos/sofra.jpg",
+    "alt": "Photograph of Sofra",
+    "title": "Sofra Bakery & Cafe - Cambridge, MA.jpg",
+    "author": "Daderot",
+    "source": "https://commons.wikimedia.org/wiki/File:Sofra_Bakery_%26_Cafe_-_Cambridge,_MA.jpg",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "mount-auburn-cemetery": {
+    "src": "./photos/mount-auburn-cemetery.jpg",
+    "alt": "Photograph of Mount Auburn Cemetery",
+    "title": "Mount Auburn Cemetery, Cambridge, MA.jpg",
+    "author": "Bill Ilott",
+    "source": "https://commons.wikimedia.org/wiki/File:Mount_Auburn_Cemetery,_Cambridge,_MA.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "lucy-parsons-center": {
+    "src": "./photos/lucy-parsons-center.jpg",
+    "alt": "Photograph of Lucy Parsons Center",
+    "title": "Lucy Parsons Center July 2026.jpg",
+    "author": "4300streetcar",
+    "source": "https://commons.wikimedia.org/wiki/File:Lucy_Parsons_Center_July_2026.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "halibut-point": {
+    "src": "./photos/halibut-point.jpg",
+    "alt": "Photograph of Halibut Point",
+    "title": "Halibut point state park rockport.JPG",
+    "author": "User:Chensiyuan",
+    "source": "https://commons.wikimedia.org/wiki/File:Halibut_point_state_park_rockport.JPG",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "purgatory-chasm": {
+    "src": "./photos/purgatory-chasm.jpg",
+    "alt": "Photograph of Purgatory Chasm",
+    "title": "Purgatory chasm view 1.jpg",
+    "author": "Dale E. Martin (Martinde)",
+    "source": "https://commons.wikimedia.org/wiki/File:Purgatory_chasm_view_1.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "georges-island": {
+    "src": "./photos/georges-island.jpg",
+    "alt": "Photograph of Georges Island",
+    "title": "2017 Fort Warren Visitor Center, Georges Island from Boston Harbor.jpg",
+    "author": "Beyond My Ken",
+    "source": "https://commons.wikimedia.org/wiki/File:2017_Fort_Warren_Visitor_Center,_Georges_Island_from_Boston_Harbor.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "deer-island": {
+    "src": "./photos/deer-island.jpg",
+    "alt": "Photograph of Deer Island",
+    "title": "Deer Island P1110323.jpg",
+    "author": "NewtonCourt",
+    "source": "https://commons.wikimedia.org/wiki/File:Deer_Island_P1110323.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "constitution-beach": {
+    "src": "./photos/constitution-beach.jpg",
+    "alt": "Photograph of Constitution Beach",
+    "title": "Constitution Beach, E.Boston.jpg",
+    "author": "Jamila Ouriour",
+    "source": "https://commons.wikimedia.org/wiki/File:Constitution_Beach,_E.Boston.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "piers-park": {
+    "src": "./photos/piers-park.jpg",
+    "alt": "Photograph of Piers Park",
+    "title": "Piers Park (2).jpg",
+    "author": "Dominic",
+    "source": "https://commons.wikimedia.org/wiki/File:Piers_Park_(2).jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "comm-ave-promenade": {
+    "src": "./photos/comm-ave-promenade.jpg",
+    "alt": "Photograph of Comm Ave Promenade",
+    "title": "Commonwealth Avenue Mall, Boston MA.jpg",
+    "author": "John Phelan",
+    "source": "https://commons.wikimedia.org/wiki/File:Commonwealth_Avenue_Mall,_Boston_MA.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "ica-steps": {
+    "src": "./photos/ica-steps.jpg",
+    "alt": "Photograph of ICA Steps",
+    "title": "Institute of Contemporary Art Boston-Entrance.jpg",
+    "author": "Shorelander (self)",
+    "source": "https://commons.wikimedia.org/wiki/File:Institute_of_Contemporary_Art_Boston-Entrance.jpg",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "brattle-theatre": {
+    "src": "./photos/brattle-theatre.jpg",
+    "alt": "Photograph of Brattle Theatre",
+    "title": "Brattle Hall, 40 Brattle Street, Cambridge, Massachusetts.jpg",
+    "author": "Beyond My Ken",
+    "source": "https://commons.wikimedia.org/wiki/File:Brattle_Hall,_40_Brattle_Street,_Cambridge,_Massachusetts.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "harvard-film-archive": {
+    "src": "./photos/harvard-film-archive.jpg",
+    "alt": "The Carpenter Center, home of the Harvard Film Archive.",
+    "title": "2023-0323-Harvard-Carpenter Center for the Visual Arts-02-East view.jpg",
+    "author": "Bobak Ha'Eri",
+    "source": "https://commons.wikimedia.org/wiki/File:2023-0323-Harvard-Carpenter_Center_for_the_Visual_Arts-02-East_view.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "position": "50% 50%",
+    "note": "The Carpenter Center, home of the Harvard Film Archive."
+  },
+  "castle-island": {
+    "src": "./photos/castle-island.jpg",
+    "alt": "Photograph of Castle Island",
+    "title": "Fort Independence, Castle Island, South Boston.jpg",
+    "author": "Paul Keleher from Mass, US",
+    "source": "https://commons.wikimedia.org/wiki/File:Fort_Independence,_Castle_Island,_South_Boston.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "arnold-arboretum": {
+    "src": "./photos/arnold-arboretum.jpg",
+    "alt": "Photograph of Arnold Arboretum",
+    "title": "General view - Arnold Arboretum - DSC06719.JPG",
+    "author": "Daderot",
+    "source": "https://commons.wikimedia.org/wiki/File:General_view_-_Arnold_Arboretum_-_DSC06719.JPG",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "spy-pond": {
+    "src": "./photos/spy-pond.jpg",
+    "alt": "Photograph of Spy Pond",
+    "title": "Spy pond frozen sunset.jpg",
+    "author": "Neitherday",
+    "source": "https://commons.wikimedia.org/wiki/File:Spy_pond_frozen_sunset.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "middlesex-fells": {
+    "src": "./photos/middlesex-fells.jpg",
+    "alt": "Photograph of Middlesex Fells",
+    "title": "Middlesex Fells P1110710.jpg",
+    "author": "NewtonCourt",
+    "source": "https://commons.wikimedia.org/wiki/File:Middlesex_Fells_P1110710.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "blue-hills": {
+    "src": "./photos/blue-hills.jpg",
+    "alt": "Photograph of Blue Hills",
+    "title": "Blue Hills Reservation P1140209.jpg",
+    "author": "NewtonCourt",
+    "source": "https://commons.wikimedia.org/wiki/File:Blue_Hills_Reservation_P1140209.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "manray": {
+    "src": "./photos/manray.jpg",
+    "alt": "Photograph of ManRay",
+    "title": "Manray danceclub stage and bar.jpg",
+    "author": "Reagle",
+    "source": "https://commons.wikimedia.org/wiki/File:Manray_danceclub_stage_and_bar.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "north-point-park": {
+    "src": "./photos/north-point-park.jpg",
+    "alt": "Photograph of North Point Park",
+    "title": "North Point Park Cambridge MA 2.jpg",
+    "author": "RL0919",
+    "source": "https://commons.wikimedia.org/wiki/File:North_Point_Park_Cambridge_MA_2.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "kowloon": {
+    "src": "./photos/kowloon.jpg",
+    "alt": "Archival photograph by John Margolies, 1978.",
+    "title": "Kowloon Restaurant, Saugus, Massachusetts LCCN2017709297.tif",
+    "author": "John Margolies",
+    "source": "https://commons.wikimedia.org/wiki/File:Kowloon_Restaurant,_Saugus,_Massachusetts_LCCN2017709297.tif",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "position": "50% 50%",
+    "note": "Archival photograph by John Margolies, 1978."
+  },
+  "mit-chapel": {
+    "src": "./photos/mit-chapel.jpg",
+    "alt": "Photograph of MIT Chapel",
+    "title": "MIT Chapel Interior.jpg",
+    "author": "Madcoverboy (talk)",
+    "source": "https://commons.wikimedia.org/wiki/File:MIT_Chapel_Interior.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "position": "50% 45%",
+    "note": ""
+  },
+  "bike-and-boat-to-provincetown": {
+    "src": "./photos/bike-and-boat-to-provincetown.jpg",
+    "alt": "Photograph of Bike and Boat to Provincetown",
+    "title": "Provincetown IV Ferry.jpg",
+    "author": "Fletcher",
+    "source": "https://commons.wikimedia.org/wiki/File:Provincetown_IV_Ferry.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "ponyhenge": {
+    "src": "./photos/ponyhenge.jpg",
+    "alt": "Photograph of Ponyhenge",
+    "title": "Ponyhenge.jpg",
+    "author": "Tessa Bury",
+    "source": "https://commons.wikimedia.org/wiki/File:Ponyhenge.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "santarpios": {
+    "src": "./photos/santarpios.jpg",
+    "alt": "Photograph of Santarpio's",
+    "title": "Santarpios-5apr09.jpg",
+    "author": "DickClarkMises (talk)",
+    "source": "https://commons.wikimedia.org/wiki/File:Santarpios-5apr09.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "woodmans-of-essex": {
+    "src": "./photos/woodmans-of-essex.jpg",
+    "alt": "Photograph of Woodman's of Essex",
+    "title": "Woodmans of essex.jpg",
+    "author": "Paul Keleher",
+    "source": "https://commons.wikimedia.org/wiki/File:Woodmans_of_essex.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "mendon-drive-in": {
+    "src": "./photos/mendon-drive-in.jpg",
+    "alt": "Photograph of Mendon Drive-In",
+    "title": "Mendon Twin Drive In, Mendon MA.jpg",
+    "author": "John Phelan",
+    "source": "https://commons.wikimedia.org/wiki/File:Mendon_Twin_Drive_In,_Mendon_MA.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "hampton-beach-boardwalk": {
+    "src": "./photos/hampton-beach-boardwalk.jpg",
+    "alt": "Photograph of Hampton Beach Boardwalk",
+    "title": "Hampton Beach, New Hampshire.jpg",
+    "author": "Quintin Soloviev",
+    "source": "https://commons.wikimedia.org/wiki/File:Hampton_Beach,_New_Hampshire.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "position": "50% 50%",
+    "note": ""
+  },
+  "twin-bridge-and-king-kone": {
+    "src": "./photos/twin-bridge-and-king-kone.jpg",
+    "alt": "Baboosic Brook at Twin Bridge Park; the photograph does not show King Kone.",
+    "title": "Baboosic Brook, Twin Bridges Park, Merrimack NH.jpg",
+    "author": "John Phelan",
+    "source": "https://commons.wikimedia.org/wiki/File:Baboosic_Brook,_Twin_Bridges_Park,_Merrimack_NH.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "position": "50% 50%",
+    "note": "Baboosic Brook at Twin Bridge Park; the photograph does not show King Kone."
+  },
+  "sarma": {
+    "src": "./photos/sarma.jpg",
+    "alt": "Inside Sarma in Somerville",
+    "title": "Sarma",
+    "author": "Todd Van Hoosear",
+    "source": "https://www.flickr.com/photos/vanhoosear/53019512527/",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "position": "50% 50%",
+    "note": ""
+  }
+};
