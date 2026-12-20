@@ -1,5 +1,19 @@
 # These Parts — Style Guide
 
+## Current direction: black ink on paper (December 2026)
+
+This styling pass supersedes the historical color and image presentation guidance below.
+Use warm paper (#f3efe5), charcoal ink (#343b36), muted colored image grounds,
+clean sans-serif type, thin rules, and minimal framing. Existing image files
+are rendered with reversible grayscale/contrast CSS and multiply blending;
+this pass does not replace the generated artwork with photographs.
+
+Edit the palette and `--image-filter` at the top of `src/styles.css`. The
+standalone planner has matching tokens in `public/plan/index.html`. Preserve
+content, routing, and planner behavior when making visual changes.
+
+---
+
 This document is the reference for future design, image generation, copy, and
 interface work.
 

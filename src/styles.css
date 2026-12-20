@@ -1,15 +1,20 @@
 :root {
-  --cream: #f4eedf;
-  --paper: #fffaf0;
-  --cobalt: #123f9b;
-  --navy: #092954;
-  --green: #175740;
-  --red: #dc3826;
-  --mustard: #e5a813;
-  --lavender: #b8acd8;
-  --ink: #17263b;
-  --line: rgba(23, 38, 59, 0.2);
-  --display: "Bodoni 72", Didot, "Iowan Old Style", Georgia, serif;
+  --cream: #f3efe5;
+  --paper: #f9f6ee;
+  --cobalt: #343b36;
+  --navy: #343b36;
+  --green: #52614f;
+  --red: #965548;
+  --mustard: #c8b965;
+  --lavender: #8c8dae;
+  --ink: #343b36;
+  --line: #bdbcb0;
+  /* Image treatment and paper colors are kept here for local editing. */
+  --image-filter: grayscale(1) contrast(1.3);
+  --ochre: #ce9757;
+  --rose: #b77570;
+  --sage: #829b79;
+  --display: "Avenir Next", Avenir, "Segoe UI", sans-serif;
   --body: "Avenir Next", Avenir, "Segoe UI", sans-serif;
 }
 
@@ -69,9 +74,9 @@ img {
   justify-content: space-between;
   min-height: 4rem;
   padding: 0 2rem;
-  color: var(--cream);
-  background: var(--navy);
-  border-bottom: 2px solid var(--red);
+  color: var(--ink);
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
 }
 
 .wordmark {
@@ -88,7 +93,7 @@ img {
 }
 
 .index-link {
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-decoration: none;
@@ -115,8 +120,8 @@ img {
   left: clamp(1rem, 7vw, 7rem);
   width: min(34rem, calc(100% - 2rem));
   padding: clamp(1.1rem, 3vw, 2.2rem);
-  background: rgba(255, 250, 240, 0.94);
-  box-shadow: 0.65rem 0.65rem 0 var(--red);
+  background: var(--cream);
+  border: 1px solid var(--line);
 }
 
 .kicker,
@@ -126,7 +131,7 @@ img {
 .place-card__meta,
 .detail__number {
   margin: 0;
-  font-size: 0.68rem;
+  font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.15em;
   line-height: 1.25;
@@ -142,15 +147,15 @@ h2,
 h3 {
   margin: 0;
   font-family: var(--display);
-  font-weight: 400;
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  letter-spacing: -0.035em;
 }
 
 .hero h1 {
   margin-top: 0.55rem;
   color: var(--cobalt);
   font-size: clamp(5rem, 12vw, 9.5rem);
-  line-height: 0.73;
+  line-height: 1;
 }
 
 .hero__intro {
@@ -169,7 +174,7 @@ h3 {
   color: var(--cream);
   background: var(--green);
   border: 2px solid var(--cream);
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-decoration: none;
@@ -188,14 +193,14 @@ h3 {
   justify-content: space-between;
   gap: 2rem;
   padding-bottom: 1.5rem;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line);
 }
 
 h2 {
   margin-top: 0.35rem;
   color: var(--cobalt);
   font-size: clamp(3.5rem, 7vw, 6rem);
-  line-height: 0.9;
+  line-height: 1;
 }
 
 .count {
@@ -237,7 +242,7 @@ h2 {
   padding: 0.7rem 0.75rem;
   color: var(--ink);
   background: var(--paper);
-  border: 2px solid var(--ink);
+  border: 1px solid var(--line);
   font-weight: 700;
 }
 
@@ -257,7 +262,7 @@ select {
   padding: 0.75rem 0.8rem;
   color: var(--ink);
   background: var(--paper);
-  border: 2px solid var(--ink);
+  border: 1px solid var(--line);
   border-radius: 0;
   outline: 0;
 }
@@ -265,7 +270,8 @@ select {
 input:focus,
 select:focus {
   border-color: var(--red);
-  box-shadow: 4px 4px 0 var(--red);
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
 }
 
 .clear,
@@ -292,25 +298,23 @@ select:focus {
 .place-card__link {
   display: block;
   height: 100%;
-  background: var(--paper);
-  border: 2px solid var(--ink);
-  box-shadow: 0.7rem 0.7rem 0 var(--navy);
+  background: transparent;
+  border-bottom: 1px solid var(--line);
   text-decoration: none;
 }
 
-.place-card:nth-child(3n + 2) .place-card__link {
-  box-shadow: 0.7rem 0.7rem 0 var(--red);
-}
-
-.place-card:nth-child(3n) .place-card__link {
-  box-shadow: 0.7rem 0.7rem 0 var(--mustard);
-}
+.place-card:nth-child(6n + 1) { --image-paper: var(--ochre); }
+.place-card:nth-child(6n + 2) { --image-paper: var(--rose); }
+.place-card:nth-child(6n + 3) { --image-paper: var(--sage); }
+.place-card:nth-child(6n + 4) { --image-paper: var(--lavender); }
+.place-card:nth-child(6n + 5) { --image-paper: var(--mustard); }
+.place-card:nth-child(6n) { --image-paper: #729c9e; }
 
 .place-card__image {
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  background: var(--navy);
-  border-bottom: 2px solid var(--ink);
+  background: var(--image-paper, var(--ochre));
+  border-bottom: 1px solid var(--line);
 }
 
 .place-card__image img {
@@ -340,20 +344,20 @@ select:focus {
   display: flex;
   flex-wrap: wrap;
   gap: 0.7rem;
-  color: #66736a;
+  color: var(--green);
 }
 
 .place-card__meta span + span::before {
   margin-right: 0.7rem;
-  color: #ad675f;
+  color: var(--red);
   content: "•";
 }
 
 h3 {
   margin-top: 0.65rem;
-  color: #52668f;
+  color: var(--ink);
   font-size: clamp(2.1rem, 2.7vw, 3rem);
-  line-height: 0.95;
+  line-height: 1;
 }
 
 .card-copy {
@@ -366,12 +370,12 @@ h3 {
 }
 
 .place-card .field-label {
-  color: #ad675f;
+  color: var(--red);
 }
 
 .card-copy > p:last-child {
   margin: 0;
-  color: #59616b;
+  color: var(--ink);
   line-height: 1.6;
 }
 
@@ -381,7 +385,7 @@ h3 {
   gap: 1rem;
   margin-top: auto;
   padding-top: 1.5rem;
-  font-size: 0.75rem;
+  font-size: 0.85rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -407,7 +411,7 @@ h3 {
 .empty {
   padding: 5rem 1rem;
   text-align: center;
-  border: 2px solid var(--ink);
+  border: 1px solid var(--line);
 }
 
 .empty p {
@@ -420,9 +424,9 @@ h3 {
   justify-content: space-between;
   gap: 2rem;
   padding: 2rem max(1rem, calc((100vw - 82rem) / 2));
-  color: var(--cream);
-  background: var(--navy);
-  border-top: 2px solid var(--red);
+  color: var(--ink);
+  background: var(--cream);
+  border-top: 1px solid var(--line);
   font-family: var(--display);
 }
 
@@ -445,7 +449,7 @@ h3 {
 }
 
 .detail__topline a {
-  font-size: 0.78rem;
+  font-size: 0.85rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -457,9 +461,8 @@ h3 {
 
 .detail__art {
   margin: 0;
-  background: var(--navy);
-  border: 2px solid var(--ink);
-  box-shadow: 0 0 0 0.75rem var(--red);
+  background: var(--ochre);
+  border: 1px solid var(--line);
 }
 
 .detail__art img {
@@ -473,7 +476,7 @@ h3 {
   grid-template-columns: 1fr 3fr;
   gap: 2rem;
   padding: 5rem 0 3rem;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line);
 }
 
 .detail__number {
@@ -496,20 +499,20 @@ h3 {
   max-width: 12ch;
   color: var(--cobalt);
   font-size: clamp(4.5rem, 10vw, 8.5rem);
-  line-height: 0.82;
+  line-height: 1;
 }
 
 .detail__fields {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line);
 }
 
 .detail__fields section {
   min-height: 20rem;
   padding: 2.4rem 2rem;
-  border-right: 2px solid var(--ink);
+  border-right: 1px solid var(--line);
 }
 
 .detail__fields section:first-child {
@@ -532,7 +535,7 @@ h3 {
   display: inline-block;
   margin-top: 1.4rem;
   color: var(--cobalt);
-  font-size: 0.75rem;
+  font-size: 0.85rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -551,7 +554,7 @@ h3 {
 .detail__next a {
   padding: 0.7rem 0.85rem;
   background: var(--paper);
-  border: 2px solid var(--ink);
+  border: 1px solid var(--line);
   font-family: var(--display);
   text-decoration: none;
 }
@@ -590,7 +593,7 @@ h3 {
     min-height: 0;
     padding: 2rem 0;
     border-right: 0;
-    border-bottom: 2px solid var(--ink);
+    border-bottom: 1px solid var(--line);
   }
 
   .detail__fields section:last-child {
@@ -667,7 +670,7 @@ h3 {
   }
 
   .detail__art {
-    box-shadow: 0 0 0 0.45rem var(--red);
+    box-shadow: none;
   }
 
   .detail__heading {
@@ -692,4 +695,28 @@ h3 {
     scroll-behavior: auto !important;
     transition: none !important;
   }
+}
+
+/* Black ink on colored paper. Source images remain untouched. */
+.hero,
+.place-card__image,
+.detail__art {
+  position: relative;
+  isolation: isolate;
+}
+.hero { background: var(--ochre); }
+.hero__art,
+.place-card__image img,
+.detail__art img {
+  filter: var(--image-filter);
+  mix-blend-mode: multiply;
+}
+.place-card__image::after,
+.detail__art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#222 0.45px, transparent 0.8px) 0 0 / 3px 3px;
+  opacity: 0.08;
+  pointer-events: none;
 }
