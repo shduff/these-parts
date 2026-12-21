@@ -4,7 +4,7 @@ import { placePhotos, type PlacePhoto } from "./photo-data";
 
 const ALL = "All";
 
-function PhotoButton({ photo }: { photo: PlacePhoto }) {
+function PhotoButton({ photo, lazy = false }: { photo: PlacePhoto; lazy?: boolean }) {
   const [original, setOriginal] = useState(false);
   return (
     <button
@@ -13,7 +13,10 @@ function PhotoButton({ photo }: { photo: PlacePhoto }) {
       aria-label={`Show original colors: ${photo.alt}`}
       aria-pressed={original}
       onClick={() => setOriginal(current => !current)}
-    />
+    >
+      <img src={photo.src} alt="" loading={lazy ? "lazy" : "eager"}
+        style={{ objectPosition: photo.position }} />
+    </button>
   );
 }
 
@@ -89,7 +92,7 @@ function PlaceCard({ place, index }: { place: Place; index: number }) {
             loading={index < 2 ? "eager" : "lazy"}
             decoding="async"
           /> : <span aria-hidden="true">{place.name}</span>}
-          {place.photo && <PhotoButton photo={place.photo} />}
+          {place.photo && <PhotoButton photo={place.photo} lazy={index >= 2} />}
         </div>
         <a className="place-card__content" href={`#/place/${place.slug}`}>
           <div className="place-card__meta">
@@ -154,14 +157,10 @@ function HomePage() {
       <SiteHeader />
       <main>
         <section className="hero" data-header={new URLSearchParams(window.location.search).get("header")}>
-          <img
-            className="hero__art"
-            src={placePhotos["piers-park"].src}
-            alt=""
-            aria-hidden="true"
-            fetchPriority="high"
-          />
-          <PhotoButton photo={placePhotos["piers-park"]} />
+          <div className="hero__art">
+            <img src={placePhotos["piers-park"].src} alt="" fetchPriority="high" />
+            <PhotoButton photo={placePhotos["piers-park"]} />
+          </div>
           <div className="hero__title">
             <p className="kicker">Other worlds, same bus line</p>
             <h1>

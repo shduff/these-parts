@@ -108,10 +108,11 @@ img {
 }
 
 .hero__art {
+  position: relative;
+  background: var(--ochre);
   width: 100%;
   height: min(52rem, calc(100vh - 4rem));
   min-height: 38rem;
-  object-fit: cover;
 }
 
 .hero__title {
@@ -319,7 +320,9 @@ select:focus {
   border-bottom: 1px solid var(--line);
 }
 
-.place-card__image > img {
+.hero__art > img,
+.place-card__image > img,
+.photo-button > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -627,7 +630,6 @@ h3 {
     height: auto;
     min-height: 0;
     aspect-ratio: 3 / 2;
-    object-fit: cover;
   }
 
   .hero__title {
@@ -738,7 +740,7 @@ h3 {
   isolation: isolate;
 }
 .hero { background: var(--ochre); }
-.hero__art,
+.hero__art > img,
 .place-card__image > img,
 .detail__art > img {
   filter: var(--image-filter);
@@ -790,15 +792,18 @@ h3 {
   background: transparent;
   cursor: pointer;
   touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 .photo-button:focus-visible { outline-offset: -4px; }
 .hero__title, .hero__jump { z-index: 2; }
 .place-card__image:has(.photo-button) { z-index: 1; }
 
-img:has(+ .photo-button[aria-pressed="true"]) {
-  filter: none;
-  mix-blend-mode: normal;
+/* Keep the ink layer stable. Fade only this photo's color copy. */
+.photo-button > img {
+  pointer-events: none;
+  opacity: 0;
 }
-:is(.place-card__image, .detail__art):has(> .photo-button[aria-pressed="true"])::after {
-  content: none;
+.photo-button[aria-pressed="true"] > img { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .photo-button > img { transition: opacity 140ms ease-out; }
 }
