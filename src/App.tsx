@@ -5,21 +5,15 @@ import { placePhotos, type PlacePhoto } from "./photo-data";
 const ALL = "All";
 
 function PhotoButton({ photo }: { photo: PlacePhoto }) {
-  const viewer = useRef<HTMLDialogElement>(null);
-  const [open, setOpen] = useState(false);
+  const [original, setOriginal] = useState(false);
   return (
-    <>
-      <button type="button" className="photo-button" aria-label={`View original photo: ${photo.alt}`}
-        aria-haspopup="dialog" onClick={() => {
-          setOpen(true);
-          viewer.current?.showModal();
-        }} />
-      <dialog className="photo-viewer" ref={viewer} aria-label="Original photograph"
-        onClose={() => setOpen(false)} onClick={() => viewer.current?.close()}>
-        {open && <img src={photo.src} alt={photo.alt} />}
-        <button type="button" aria-label="Close photograph">×</button>
-      </dialog>
-    </>
+    <button
+      type="button"
+      className="photo-button"
+      aria-label={`Show original colors: ${photo.alt}`}
+      aria-pressed={original}
+      onClick={() => setOriginal(current => !current)}
+    />
   );
 }
 
