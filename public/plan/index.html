@@ -92,21 +92,21 @@ function render(){
  $('summary').textContent=order.length+' '+(order.length===1?'stop':'stops')+(order.length>1?' · ~'+fmt(total)+' between stops':'');
  $('reset').disabled=!order.length;
  $('stops').innerHTML=order.map((id,i)=>{const p=lookup[id];return '<li>'+ (i?renderLeg(order[i-1],id):'')+'<div class="slot" data-slot="'+i+'"><span class="n" aria-hidden="true">'+(i+1)+'</span><div class="stop" data-stop="'+id+'" draggable="true"><span class="drag" aria-hidden="true">⠿</span>'+stamp(p)+'<div class="info"><strong>'+p.name+'</strong><span class="area">'+p.area+'</span></div><div class="actions"><button class="icon" data-action="up" aria-label="Move '+esc(p.name)+' up" '+(!i?'disabled':'')+'>↑</button><button class="icon" data-action="down" aria-label="Move '+esc(p.name)+' down" '+(i===order.length-1?'disabled':'')+'>↓</button><button class="icon" data-action="remove" aria-label="Remove '+esc(p.name)+'">×</button></div></div></div></li>';}).join('')||'<li class="empty">Nothing planned yet. Add a place below to get started.</li>';
- $('route-actions').innerHTML=order.length?'<button id="share-button" class="primary" type="button">Share itinerary</button>'+(full?'<a class="secondary" target="_blank" rel="noopener noreferrer" href="'+esc(route(order,full))+'"'+mapsNote+'>Open route in Google Maps ↗</a>':order.length>1?'<button id="legs-button" class="secondary" type="button"'+mapsNote+'>Google Maps directions</button>':''):'<button id="sample" class="secondary" type="button">Load a sample day</button>';
+ $('route-actions').innerHTML=order.length?'<button id="share-button" class="primary" type="button">Share itinerary</button>'+(full?'<a class="secondary" target="_blank" rel="noopener noreferrer" href="'+esc(route(order,full))+'"'+mapsNote+'>Open route in Google Maps →</a>':order.length>1?'<button id="legs-button" class="secondary" type="button"'+mapsNote+'>Google Maps directions</button>':''):'<button id="sample" class="secondary" type="button">Load a sample day</button>';
  $('route-actions').insertAdjacentHTML('beforeend','<p class="route-note" id="default-maps-note">Google Maps directions use your default mode ('+labels[mode]+') for every leg. Use the Maps link next to each leg for its selected mode.</p>');
  renderChoices();renderMap();
 }
 function renderLeg(a,b){
  const m=legMode(a,b), key=legKey(a,b), destination=esc(lookup[b].name);
  const option=k=>'<button type="button" class="leg-mode" data-leg-mode="'+k+'" aria-pressed="'+(k===m)+'" aria-label="'+labels[k]+' about '+fmt(minutes(lookup[a],lookup[b],k))+' to '+destination+'">'+modeIcon(k)+labels[k]+' ~'+fmt(minutes(lookup[a],lookup[b],k))+'</button>';
- return '<div class="leg" data-leg="'+key+'" role="group" aria-label="Travel to '+destination+'"><span class="leg-options">'+option(m)+'<span class="leg-other">'+Object.keys(labels).filter(k=>k!==m).map(option).join('')+'</span></span><a class="leg-map" href="'+esc(route([a,b],m))+'" target="_blank" rel="noopener noreferrer" aria-label="Google Maps directions to '+destination+'">Maps ↗</a>'+'</div>';
+ return '<div class="leg" data-leg="'+key+'" role="group" aria-label="Travel to '+destination+'"><span class="leg-options">'+option(m)+'<span class="leg-other">'+Object.keys(labels).filter(k=>k!==m).map(option).join('')+'</span></span><a class="leg-map" href="'+esc(route([a,b],m))+'" target="_blank" rel="noopener noreferrer" aria-label="Google Maps directions to '+destination+'">Maps →</a>'+'</div>';
 }
 function openShare(){
  $('share-title').textContent='Take the plan with you';
  $('copy').hidden=false;
  const full=fullRouteMode();
  $('share-note').textContent=order.length<2?'Copy your stop to share it.':full?'Copy the itinerary and a Google Maps route.':'Copy the itinerary with directions for each leg.';
- $('share-links').innerHTML=full?'<a class="secondary" href="'+esc(route(order,full))+'" target="_blank" rel="noopener noreferrer">Open full route ↗</a>':order.length>1?'<ol>'+legs().map(({a,b,m})=>'<li><a href="'+esc(route([a,b],m))+'" target="_blank" rel="noopener noreferrer">'+lookup[a].name+' → '+lookup[b].name+'</a> · '+labels[m]+' ~'+fmt(minutes(lookup[a],lookup[b],m))+'</li>').join('')+'</ol>':'';
+ $('share-links').innerHTML=full?'<a class="secondary" href="'+esc(route(order,full))+'" target="_blank" rel="noopener noreferrer">Open full route →</a>':order.length>1?'<ol>'+legs().map(({a,b,m})=>'<li><a href="'+esc(route([a,b],m))+'" target="_blank" rel="noopener noreferrer">'+lookup[a].name+' → '+lookup[b].name+'</a> · '+labels[m]+' ~'+fmt(minutes(lookup[a],lookup[b],m))+'</li>').join('')+'</ol>':'';
  $('copy-status').textContent='';$('share').showModal();
 }
 $('stops').addEventListener('click',e=>{

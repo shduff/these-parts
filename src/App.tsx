@@ -1,8 +1,55 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { places, type BeenThere, type Place } from "./place-data";
 import { placePhotos, type PlacePhoto } from "./photo-data";
 
 const ALL = "All";
+
+function PhotoButton({ photo }: { photo: PlacePhoto }) {
+  const viewer = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button type="button" className="photo-button" aria-label={`View original photo: ${photo.alt}`}
+        aria-haspopup="dialog" onClick={() => {
+          setOpen(true);
+          viewer.current?.showModal();
+        }} />
+      <dialog className="photo-viewer" ref={viewer} aria-label="Original photograph"
+        onClose={() => setOpen(false)} onClick={() => viewer.current?.close()}>
+        {open && <img src={photo.src} alt={photo.alt} />}
+        <button type="button" aria-label="Close photograph">×</button>
+      </dialog>
+    </>
+  );
+}
+
+function PlaceTitle({ name }: { name: string }) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  useLayoutEffect(() => {
+    const title = heading.current!;
+    const fit = () => {
+      title.style.removeProperty("font-size");
+      title.style.overflowWrap = "normal";
+      const size = parseFloat(getComputedStyle(title).fontSize);
+      if (title.scrollWidth > title.clientWidth) {
+        const fitted = Math.floor(size * (title.clientWidth - 2) / title.scrollWidth);
+        title.style.fontSize = `max(2rem, ${fitted}px)`;
+      }
+      title.style.removeProperty("overflow-wrap");
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(title.parentElement!);
+    return () => observer.disconnect();
+  }, [name]);
+  return <h1 ref={heading}>{name}</h1>;
+}
+
+function Address({ address }: { address: string }) {
+  const parts = address.split(", ");
+  if (parts.length < 3) return <p>{address}</p>;
+  return <p>{parts.slice(0, -2).join(", ")}<br />{parts.slice(-2).join(", ")}</p>;
+}
 
 function PhotoCredit({ photo }: { photo: PlacePhoto }) {
   return (
@@ -39,7 +86,7 @@ function SiteHeader() {
 function PlaceCard({ place, index }: { place: Place; index: number }) {
   return (
     <article className="place-card">
-      <a className="place-card__link" href={`#/place/${place.slug}`}>
+      <div className="place-card__link">
         <div className={`place-card__image${place.image ? "" : " place-card__image--text"}`}>
           {place.image ? <img
             src={place.image}
@@ -48,8 +95,9 @@ function PlaceCard({ place, index }: { place: Place; index: number }) {
             loading={index < 2 ? "eager" : "lazy"}
             decoding="async"
           /> : <span aria-hidden="true">{place.name}</span>}
+          {place.photo && <PhotoButton photo={place.photo} />}
         </div>
-        <div className="place-card__content">
+        <a className="place-card__content" href={`#/place/${place.slug}`}>
           <div className="place-card__meta">
             <span>{String(index + 1).padStart(2, "0")}</span>
             <span>{place.beenThere}</span>
@@ -60,10 +108,10 @@ function PlaceCard({ place, index }: { place: Place; index: number }) {
             <p>{place.what}</p>
           </div>
           <div className="place-card__foot">
-            <span aria-hidden="true">Enter ↗</span>
+            <span aria-hidden="true">Enter →</span>
           </div>
-        </div>
-      </a>
+        </a>
+      </div>
     </article>
   );
 }
@@ -111,7 +159,7 @@ function HomePage() {
     <>
       <SiteHeader />
       <main>
-        <section className="hero">
+        <section className="hero" data-header={new URLSearchParams(window.location.search).get("header")}>
           <img
             className="hero__art"
             src={placePhotos["piers-park"].src}
@@ -119,6 +167,7 @@ function HomePage() {
             aria-hidden="true"
             fetchPriority="high"
           />
+          <PhotoButton photo={placePhotos["piers-park"]} />
           <div className="hero__title">
             <p className="kicker">Other worlds, same bus line</p>
             <h1>
@@ -246,20 +295,20 @@ function PlacePage({ place }: { place: Place }) {
           </button>
         </div>
 
-        {place.image && <>
+        {place.image && (
           <figure className="detail__art">
             <img src={place.image} alt={place.photo?.alt ?? place.name}
               style={{ objectPosition: place.photo?.position }} />
+            {place.photo && <PhotoButton photo={place.photo} />}
           </figure>
-          {place.photo && <PhotoCredit photo={place.photo} />}
-        </>}
+        )}
 
         <header className="detail__heading">
           <p className="detail__number">
             <span>Been there?</span>
             <strong>{place.beenThere}</strong>
           </p>
-          <h1>{place.name}</h1>
+          <PlaceTitle name={place.name} />
         </header>
 
         <div className="detail__fields">
@@ -275,23 +324,20 @@ function PlacePage({ place }: { place: Place }) {
           )}
           <section>
             <p className="field-label">Where</p>
-            <p>
-              {place.area}
-              <br />
-              {place.address}
-            </p>
+            <Address address={place.address} />
             <a
               className="map-link"
               href={place.googleMapsUrl}
               target="_blank"
               rel="noreferrer"
             >
-              Open the map ↗
+              Open the map →
             </a>
           </section>
           <section>
             <p className="field-label">Why</p>
             <p>{place.why}</p>
+            {place.photo && <PhotoCredit photo={place.photo} />}
           </section>
         </div>
 
@@ -303,7 +349,7 @@ function PlacePage({ place }: { place: Place }) {
               .slice(0, 3)
               .map((candidate) => (
                 <a key={candidate.slug} href={`#/place/${candidate.slug}`}>
-                  {candidate.name} <span aria-hidden="true">↗</span>
+                  {candidate.name} <span aria-hidden="true">→</span>
                 </a>
               ))}
           </div>
@@ -338,5 +384,5 @@ export default function App() {
       : "These Parts — A personal map of home";
   }, [place]);
 
-  return place ? <PlacePage place={place} /> : <HomePage />;
+  return place ? <PlacePage key={place.slug} place={place} /> : <HomePage />;
 }
